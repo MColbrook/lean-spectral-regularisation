@@ -1,0 +1,78 @@
+module
+
+public import SpectralRegularisation.Implementation.RootBatchMeasuredContinuingReturnWork
+public import SpectralRegularisation.Implementation.RootBatchCandidatesFromPhysicalLedgerWork
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 21000
+namespace NLARootBatch.Gather
+open Matrix WithLp DeterministicSpectralRegularisation NLARootGeneralCandidate NLAResolventTrueVectors
+  NLAResolventVectorAccuracy NLASpectralBounds NLAPolynomialProjectorBounds NLARootLocalStagePotential NLARootBatch.Packed
+  NLAMatrixVectorNormBridge NLABalancedRecoveryStageSequence NLARootIndividualReference NLARootBatch.ReferencePrecision NLAIndividualReferenceSelector
+  NLARootBatch.Log NLARootBatch.Log.Pack NLARootBatch.Proxy NLAExternalUniformMatrixBackend NLAFFTClientReferenceCauchyPencilPairProgram
+  NLARootBatch.ReferenceTransport NLARootBatch.ReferenceStarter NLARootBatch.FinalQ
+open scoped Matrix.Norms.L2Operator
+
+theorem measured_step_extends_history {p:Parameters} {A current:CMatrix p.n} {j r l G width B k:ℕ}
+    {ref ready sel out a:MachineState} (obs:RoundObservation p A current j ref ready sel) (flag:sel.indices 114016=2)
+    (D:SourceData p.n r l) (values:D.eigenvals=physicalValues p.n ref) (Xeq:D.X₀=physicalX p.n ref) (Weq:D.W₀=physicalW p.n ref)
+    (groups:ReachedGroupSources (p:=p) D G ready out) (ends:∀ side,tailAddress side out+21≤out.indices 183049)
+    (z:Fin p.n→ℂ) (pick:Selected D z) (near:∀ i,‖z i-D.μ i‖≤D.H⁻¹^(60*p.n)) (inj:Function.Injective z)
+    (H:D.H≤(2:ℝ)^targetEnvelope p.n p.L)
+    (pc:a.pc=0) (lev:a.indices 91010=p.L) (source:RealMomentSource D z pick width a) (raw:AbsoluteAdjugateSources D z pick a)
+    (span:out.indices 31≤a.indices 31) (old:∀ w,w<out.indices 31 → a.memory w=out.memory w)
+    (ports:∀ t,t∈[183040,183041,180012] → a.indices t=out.indices t)
+    (size:a.indices 107700=paperM p.n p.depth) (fast:accelerated p) (rad:a.registers 106180=p.radius)
+    {initial:MachineState}(cp:IndividualCheckpoint p A current j initial)(start:Point p.n)(within:k<paperK p.n)
+    (same:start.E=physicalE p.n initial)(first:frob (start.B-physicalB p.n initial)≤eta p)
+    (retained:(1-1/(500*(p.n:ℝ)^3))*‖(physicalB p.n initial).charpoly.discr‖≤‖start.B.charpoly.discr‖)
+    (backend:UniformBackend) (E:CMatrix p.n) (frozen:ℕ) (digits:Bool→ℕ→ℕ→ℤ) (extra:List ℕ)(bounded:∀i∈extra,i<220000)(no:130802∉extra):
+    let X:=physicalX p.n ref
+    let W:=physicalW p.n ref
+    let level:=fun i:Fin p.n=>recordLevel p.L (weight ready i)
+    let base:=recordBase p.n B 1
+    let E0:=proxyMatrix E base k a.memory
+    let m:=a.indices 107700
+    LoggedReference p k B X W D.eigenvals a → BasesBeforeLog p.n B a → recordBase p.n B (k+2)≤a.indices 31 →
+    OriginalReferenceCaches a level X W (physicalValues p.n ref) frozen → StoredPencilEntries p D X W B k a →
+    StoredPenaltyPlanes p.n (fieldBits p) (penaltyHeight p:ℤ) digits a → a.registers 131163=penaltyMesh p →
+    (∀ i,‖D.eigenvals i‖≤2) → (∀ side,∀ i<p.n,∀ j<p.n,-(penaltyHeight p:ℤ)≤digits side i j ∧ digits side i j≤(penaltyHeight p:ℤ)) →
+    (∀ side,∀ i j:Fin p.n,|penaltyMesh p*(digits side i.val j.val:ℝ)-part side (E i j)|≤penaltyMesh p) →
+    AcceptedLedger p start ⟨D.B,E0⟩ k D.eigenvals →
+    ∃ x measured score,execute countedWithTargetNorms x a=some measured ∧ Halted countedWithTargetNorms measured ∧
+      FrozenMeasuredScores (p:=p) D score (markedLabels score (M p)).toFinset measured ∧
+      (measured.indices 107700≤measured.indices 114013 → ∃ (init rs setup Ab degree prep w v t u F:ℕ) (inputs f:MachineState) (c τ:ℂ),
+        execute (continuingGuard (measuredSignedStep backend) extra) ((init+1+(rs+1+(1+1+(setup+1+(prep+1+(w+1+(v+1+(t+1+u))))))))+7*(continuingPorts.length+extra.length)) a=some f ∧
+        Halted (continuingGuard (measuredSignedStep backend) extra) f ∧
+        init≤2000*(p.n+1)*(width+1)^2+32*p.n+5017*(p.n+1)*(Nat.clog 2 (p.n+1)+1)+57*m+m*(11600*p.L+95*(r+l))+339 ∧
+        rs≤m*(selectedRowPrice p.n p.L (finalBits p.n) l F+2)+m*(selectedRowPrice p.n p.L (finalBits p.n) r F+2)+3400*p.n*m+16 ∧
+        setup≤248000*p.n*p.L+44 ∧ (∃ room : recordBase p.n B (k+1)≤ inputs.indices 31,prep≤18+1+(factorsClock (arenaOf _ _ _ _ room)+11)+3) ∧
+        w≤2*(11*p.n+p.n*(7*fieldBits p+27)+29)+k*(16*p.n+37)+16*p.n+60 ∧ v≤clock 32 p.n (k+1)+18 ∧
+        (t:ℝ)≤NLADiscriminantPaddedPrefix.gClock backend p.n+NLAFastComputedPhaseRuntime.costBound 7 Ab degree (2*p.n+1) (p.n+1) (p.n+1) p.n p.n+10 ∧
+        u≤36*p.n+75 ∧ degree≤2*Ab ∧ (Ab:ℝ)≤2*NLADyadicWeightBudget.coordinateBudget c ∧ f.indices 130802=k+1 ∧
+        LogOutside p.n (recordBase p.n base k) (a.indices 31) a f ∧
+        f.indices 31=a.indices 31 ∧ PreservedContinuation extra a f ∧ LoggedReference p (k+1) B X W D.eigenvals f ∧ BasesBeforeLog p.n B f ∧
+        let next:=logMatrix X W D.eigenvals (k+1) B f.memory
+        let proxy:=proxyMatrix E base (k+1) f.memory
+        PhaseChoice p ⟨D.B,E0⟩ (actualDirection X W inputs) (nominalDirection p.n inputs) Ab c τ ∧
+        next=D.B+((p.radius:ℂ)*τ) • actualDirection X W inputs ∧ proxy=E0+((p.radius:ℂ)*τ) • nominalDirection p.n inputs ∧
+        AcceptedLedger p start ⟨next,proxy⟩ (k+1) D.eigenvals):=by
+  intro X W level base E0 m book below room cache pencil planes mesh poles digitsOK accurate history
+  obtain ⟨mat,_,ep,_,_,_⟩:=history.query_window cp fast within.le same first retained
+  have reserved:recordBase p.n base k+6*p.n+2≤a.indices 31:=by
+    have equal:recordBase p.n base k+6*p.n+2=recordBase p.n B (k+2):=by unfold base recordBase;ring
+    rw [equal];exact room
+  obtain ⟨x,measured,score,go,halt,data,branch⟩:=measured_continuing_update obs flag D values Xeq Weq groups ends z pick near inj H mat pc lev source raw
+    span old ports size fast rad backend E frozen digits extra bounded no book below room cache pencil planes mesh poles digitsOK accurate
+    reserved ep history.simple history.floor
+  refine ⟨x,measured,score,go,halt,data,?_⟩
+  intro enough
+  obtain ⟨init,rs,setup,ab,dg,prep,w,v,t,u,F,inputs,f,c,τ,run,done,i0,r0,s0,p0,w0,v0,t0,u0,d0,amp,rank,patch,front,ctrl,nextbook,nextbase,ch,move,pmove,er,gain,nz,motion,lower⟩:=branch enough
+  have earned:=history.extend (next:=⟨logMatrix X W D.eigenvals (k+1) B f.memory,proxyMatrix E base (k+1) f.memory⟩)
+    er motion nz (by simpa only [←size] using gain) lower
+  exact ⟨init,rs,setup,ab,dg,prep,w,v,t,u,F,inputs,f,c,τ,run,done,i0,r0,s0,p0,w0,v0,t0,u0,d0,amp,rank,patch,front,ctrl,nextbook,nextbase,ch,move,pmove,earned⟩
+end NLARootBatch.Gather
+end

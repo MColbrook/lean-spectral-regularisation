@@ -1,0 +1,43 @@
+module
+
+public import SpectralRegularisation.Implementation.RootAssemblyMomentStartObservedSpatialScanWork
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1400000
+namespace NLARootBatch.MomentConstruction
+open NLARootBatch.MomentGeometry DeterministicSpectralRegularisation NLABalancedRecoveryStageSequence
+def levelsFromPoles:=sequenceProgram sourceSpatialPaths materializeSpatialLevels
+def pathLevelClock (k T:ℕ):ℕ:=k*(28*(T+1)+45)+16+1+(T+1)*(200*(k+1)*(Nat.clog 2 (k+1)+1)+14)+12
+theorem levels_from_poles {n d T:ℕ}(x:Fin (n-d)→ℂ)(a:MachineState)(pc:a.pc=0)
+    (dim:a.indices 180000=n)(cut:a.indices 185150=d)(depth:a.indices 190302=T)(span:a.indices 181231+2*(n-d)≤a.indices 31)
+    (poles:∀i:Fin (n-d),NLAPolynomialDegree.readComplex a.memory (a.indices 181231) i.val=x i)(norm:∀i,‖x i‖≤2):
+    let B:=a.indices 31+(n-d)*pathSize T
+    ∃t f,execute levelsFromPoles t a=some f ∧ Halted levelsFromPoles f ∧ t≤pathLevelClock (n-d) T ∧
+      f.indices 31=B+(T+1)*levelStorageWords (n-d) ∧ f.indices 190490=n-d ∧ f.indices 190491=B ∧
+      (∀h,h≤T → StoredSpatialLevel x h (B+h*levelStorageWords (n-d)) f.memory) ∧
+      (∀z,z<a.indices 31 → f.memory z=a.memory z) ∧
+      (∀i∈spatialSourcePorts,f.indices i=a.indices i) ∧ ∀i∈[187464,187465,187466],f.registers i=a.registers i:=by
+  intro B
+  obtain ⟨u,g,paths,hg,time,ptr,top,words,old,_,_,_,_,reg⟩:=stored_suffix_paths x a pc dim cut depth span poles norm
+  let g0:MachineState:={g with pc:=0}
+  have ix:=path_source_controls paths
+  have bound:g0.indices 190340+(n-d)*pathSize T≤g0.indices 31:=by
+    change g.indices 190340+_≤g.indices 31;rw [ptr,top]
+  obtain ⟨v,f,levels,hf,cost,front,k,begin,stored,keep,_,re⟩:=materialize_spatial_levels n d T x g0 rfl
+    ((ix _ (by decide)).trans dim) ((ix _ (by decide)).trans cut) ((ix _ (by decide)).trans depth) bound
+    (by change ∀i,PathWords x T (g.indices 190340) g.memory i;rw [ptr];exact words)
+  have start:g0.indices 31=B:=top
+  refine ⟨_,_,execute_sequence _ _ _ _ _ _ _ paths hg levels,halted_sequence _ _ _ hf,?_,?_,k,begin.trans start,?_,?_,?_,?_⟩
+  · change u+1+v≤pathLevelClock (n-d) T;unfold pathLevelClock;omega
+  · exact front.trans (congrArg (fun q=>q+(T+1)*levelStorageWords (n-d)) start)
+  · intro h hl;rw [←start];exact stored h hl
+  · intro z zh;have lo:z<g0.indices 31:=zh.trans_le (by change a.indices 31≤g.indices 31;rw [top];exact Nat.le_add_right _ _)
+    exact (keep _ (Or.inl lo)).trans (old _ (Or.inl zh))
+  · intro i hi;exact ((level_source_controls levels) i hi).trans (ix i hi)
+  · intro i hi
+    have facts:∀i∈[187464,187465,187466],spatialRoundRealKept i ∧ i<190300:=by decide +kernel
+    obtain ⟨ok,lt⟩:=facts i hi;exact (re i ok).trans (reg i (Or.inl lt))
+end NLARootBatch.MomentConstruction
+end

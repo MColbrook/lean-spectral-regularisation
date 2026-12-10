@@ -1,0 +1,12 @@
+module
+
+public import SpectralRegularisation.Implementation.RootAssemblyBatchSourcePortCompositionWork
+public import SpectralRegularisation.Implementation.RootAssemblyQOriginalBatchRecordsWork
+
+@[expose] public section
+set_option maxRecDepth 100000
+set_option maxHeartbeats 8000000
+namespace NLARootBatch.Preservation
+open DeterministicSpectralRegularisation NLABalancedRecoveryStageSequence NLARootBatch.FinalQ NLARootMixedQR NLARootBatch.ReferenceTransport
+theorem safe_LeftQR : Safe (sortedFactorization true) := by unfold Safe;decide +kernel
+end NLARootBatch.Preservation

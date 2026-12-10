@@ -1,0 +1,64 @@
+module
+
+public import SpectralRegularisation.Implementation.RootTerminalRecurrentPhaseWork
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 850000
+set_option maxRecDepth 8000
+namespace NLARootTerminalContinuation
+open Matrix DeterministicSpectralRegularisation NLARootLocalStagePotential NLARootRecurrentSelector
+  NLARootTerminalExecution NLARootIndividualReference NLABalancedRecoveryStageSequence NLARootLiteralFirstSelection
+  NLAExternalUniformMatrixBackend NLARootRecurrentPhase NLARootFirstIndividualPencil NLAMatrixMemoryRefinement
+open scoped Matrix.Norms.L2Operator
+
+def recurringTrial {q R : ℕ} (sch : NLAFixedRankMatrix.Scheme q R) (be : UniformBackend) :=
+  sequenceProgram (recurringPhase sch be) (NLARootFirstIndividualUpdate.pairProgram sch)
+
+attribute [local irreducible] NLARootFirstIndividualPhase.program NLARootFirstIndividualPhase.size
+  NLARootFirstIndividualPhase.returned NLARootFirstIndividualPencil.program NLARootFirstIndividualUpdate.pairProgram
+  NLARootFirstIndividualPencil.F NLARootFirstIndividualPencil.B rescanProgram recurringPencil recurringDirections recurringPenalty recurringPhase
+
+theorem recurrent_trial {q R : ℕ} (sch : NLAFixedRankMatrix.Scheme q R) (hq : 2≤q) (be : UniformBackend)
+    {p : Parameters} {A B0 E : CMatrix p.n} {δ : ℝ} {seed : Program} {s b r scan next : MachineState}
+    {i : Fin p.n} {v ticks : ℕ} (input : Result p.n A δ seed p s)
+    (h : TerminalRescan p A B0 E b r scan) (frame : Frame b scan)
+    (es : execute (rescanProgram sch be) v {s with pc:=0}=some scan) (hs : Halted (rescanProgram sch be) scan)
+    (en : execute recurringDirections ticks {scan with pc:=0}=some next) (hn : Halted recurringDirections next)
+    (dir : Directions p.n scan next i) (small : p.n<1048576)
+    (violation : Qterm p<‖basisProjector (matrix p.n scan 120002) (matrix p.n scan 120003) i‖ /
+      NLASpectralBounds.nearestGap (nodes p.n scan) i) :
+    ∃ (j k t m Ab budget : ℕ) (point : ℂ) (phased out : MachineState),
+      execute (recurringPhase sch be) ((j+1+k)+1+t) {s with pc:=0}=some phased ∧ Halted (recurringPhase sch be) phased ∧
+      execute (recurringTrial sch be) (((j+1+k)+1+t)+1+m) {s with pc:=0}=some out ∧ Halted (recurringTrial sch be) out ∧
+      j≤v+ticks+80*(p.n+1)^2+17 ∧ k≤NLARootFirstIndividualPencil.clock p.n ∧
+      (t:ℝ)≤NLARootFirstIndividualPhase.clock be p.n Ab budget ∧
+      m≤29+2*NLAIndividualComplexRankOneUpdateCode.coefficient q R*(p.n+1)^2 ∧
+      (⟨phased.registers 127040,phased.registers 127041⟩:ℂ)=(p.radius:ℂ)*point ∧
+      let F0:=F p.n next
+      let x : Point p.n:=⟨B p.n next,E⟩
+      let w:=coefficient p E F0
+      let y:=phasePoint p x F0 F0 point
+      (1≤Ab ∧ (Ab:ℝ)≤2*NLADyadicWeightBudget.coordinateBudget w ∧ budget≤2*Ab) ∧
+      PhaseChoice p x F0 F0 Ab w point ∧ (∀ j,¬y.B.charpoly.IsRoot (nodes p.n scan j)) ∧ potential p x+1≤potential p y ∧
+      (∀ C : CMatrix p.n,frob C≤eta p → (9/10:ℝ)*‖y.B.charpoly.discr‖≤‖(corrected y C).B.charpoly.discr‖ →
+        potential p x+1≤potential p (corrected y C)) ∧ out.indices 0=p.n ∧ phased.indices 31≤out.indices 127205 ∧
+      out.indices 127205+2*(p.n*p.n)≤out.indices 111013 ∧ out.indices 111013+2*(p.n*p.n)≤out.indices 31 ∧
+      (∀ u, u<phased.indices 31 → out.memory u=phased.memory u) ∧
+      readMatrix out.memory (out.indices 127205) p.n=y.B ∧ readMatrix out.memory (out.indices 111013) p.n=y.E := by
+  obtain ⟨j,k,t,Ab,budget,z,phased,ep,hp,cj,ck,ct,scalar,limits,phase,avoid,gain,keep,fr⟩:=
+    recurrent_phase sch be input h frame es hs en hn dir small violation
+  have source:=frame_spans frame h.installed.spans
+  have bspan : next.indices 120001+2*(p.n*p.n)≤next.indices 31:=by
+    rw [dir.current_B];simpa only [Nat.mul_assoc] using source.current.trans dir.grows
+  obtain ⟨espan,err⟩:=proxy_after_directions dir (by simpa only [Nat.mul_assoc] using source.proxy) en
+  have oldE:=err.trans ((read_after_selector frame h.installed.spans).2.1.trans h.installed.materialized.error)
+  obtain ⟨m,out,em,hm,cm,nd,lo,l1,l2,mem,mb,me⟩:=update_pair sch hq fr bspan espan
+    (dir.spans _ (by decide) (by decide)) (dir.spans _ (by decide) (by decide)) _ scalar
+  rw [oldE] at me
+  have whole:=execute_sequence _ _ _ _ _ _ _ ep hp em
+  exact ⟨j,k,t,m,Ab,budget,z,phased,_,ep,hp,whole,halted_sequence _ _ _ hm,cj,ck,ct,cm,scalar,
+    limits,phase,avoid,gain,keep,nd,lo,l1,l2,mem,mb,me⟩
+end NLARootTerminalContinuation
+end

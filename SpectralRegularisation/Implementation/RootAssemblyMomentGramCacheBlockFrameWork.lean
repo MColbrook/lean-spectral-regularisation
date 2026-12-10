@@ -1,0 +1,22 @@
+module
+
+public import SpectralRegularisation.Implementation.RootBatchInstallTriangularDescriptorWork
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 22000
+namespace NLARootBatch.MomentConstruction
+open DeterministicSpectralRegularisation NLARootBatch.Packed NLARealRegisterFrames
+theorem block_keeps_132701:programKeepsIndex packedBlockProgram 132701:=by unfold programKeepsIndex;decide +kernel
+theorem block_keeps_132702:programKeepsIndex packedBlockProgram 132702:=by unfold programKeepsIndex;decide +kernel
+theorem block_keeps_132810:programKeepsIndex packedBlockProgram 132810:=by unfold programKeepsIndex;decide +kernel
+theorem block_keeps_132811:programKeepsIndex packedBlockProgram 132811:=by unfold programKeepsIndex;decide +kernel
+theorem block_keeps_132812:programKeepsIndex packedBlockProgram 132812:=by unfold programKeepsIndex;decide +kernel
+theorem block_keeps_132813:programKeepsIndex packedBlockProgram 132813:=by unfold programKeepsIndex;decide +kernel
+theorem block_keeps_132814:programKeepsIndex packedBlockProgram 132814:=by unfold programKeepsIndex;decide +kernel
+theorem block_high_controls:programIndexWritesBelow packedBlockProgram 178000:=by unfold programIndexWritesBelow;decide +kernel
+theorem block_high_reals:programRealWritesBelow packedBlockProgram 132730:=by unfold programRealWritesBelow;decide +kernel
+end NLARootBatch.MomentConstruction
+end

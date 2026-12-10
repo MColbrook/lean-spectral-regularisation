@@ -1,0 +1,10 @@
+module
+
+public import SpectralRegularisation.Implementation.RootOutputLiteralMemoryShift
+public import SpectralRegularisation.Implementation.RootOutputLiteralInputCopyClock
+public import SpectralRegularisation.Implementation.RootFinalStoredOutputWork
+public import SpectralRegularisation.Implementation.RootLiteralFirstSelectionEndpointWork
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import SpectralRegularisation.Implementation.RootAssemblyFirstPublicLayoutWork
+
+/-! The declarations are supplied by the original published module imported above. -/

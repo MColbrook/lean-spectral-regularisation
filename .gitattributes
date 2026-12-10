@@ -1,0 +1,5 @@
+# Keep the checked source bytes identical on Windows and Unix.
+* text eol=lf
+
+# Preserve the original copies of the licences, including their line endings.
+LICENSE* -text

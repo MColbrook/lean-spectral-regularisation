@@ -1,0 +1,45 @@
+module
+
+public import SpectralRegularisation.Implementation.GeneralRectangularProductMetadataWork
+
+@[expose] public section
+
+noncomputable section
+set_option autoImplicit false
+namespace NLAGeneralRectangularProductControl
+open DeterministicSpectralRegularisation NLANaturalIndexCode
+open NLAGeneralRectangularProductProgram NLAGeneralRectangularProductCalls
+
+theorem matrixProgram_length : matrixProgram.length=67 := by decide
+
+theorem row_fetch : matrixProgram[address 1]?=
+    some (.indexBranchLT 47005 47014 (address 2) (address 8)) := rfl
+
+theorem column_fetch : matrixProgram[address 3]?=
+    some (.indexBranchLT 47006 47001 (address 4) (address 7)) := rfl
+
+theorem row_guard (s : MachineState) (hp : s.pc=address 1) :
+    execute matrixProgram 1 s=some
+      {s with pc:=if s.indices 47005 < s.indices 47014 then address 2 else address 8} := by
+  by_cases h : s.indices 47005 < s.indices 47014 <;>
+    simp [execute,step,hp,row_fetch,h]
+
+theorem column_guard (s : MachineState) (hp : s.pc=address 3) :
+    execute matrixProgram 1 s=some
+      {s with pc:=if s.indices 47006 < s.indices 47001 then address 4 else address 7} := by
+  by_cases h : s.indices 47006 < s.indices 47001 <;>
+    simp [execute,step,hp,column_fetch,h]
+
+theorem callResult_pc (b next : ℕ) (s : MachineState) :
+    (callResult b next s).pc=address next := rfl
+
+theorem callResult_memory (b next : ℕ) (s : MachineState) :
+    (callResult b next s).memory=s.memory := rfl
+
+theorem callResult_indices (b next r : ℕ) (s : MachineState) :
+    (callResult b next s).indices r=s.indices r := rfl
+
+theorem callResult_registers (b next r : ℕ) (s : MachineState) :
+    (callResult b next s).registers r=s.registers r := rfl
+
+end NLAGeneralRectangularProductControl

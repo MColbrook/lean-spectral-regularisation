@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Deterministic spectral regularisation of nonsymmetric matrices in cubic polylogarithmic time
+  description: >-
+    For every complex n by n matrix A of Euclidean operator norm at most one,
+    with n at least two, and every real 0 < δ < 1/2, a single deterministic
+    exact-arithmetic program computes a perturbation E of norm strictly less
+    than δ. It returns the distinct eigenvalues of A + E, an eigenbasis and its
+    inverse. The ratio of the optimal eigenbasis condition number to the minimum
+    spectral gap is at most C (n/δ)^(20/3). The proof gives a running time of
+    at most K n³ (log(n/δ))^12 instructions, with absolute positive constants
+    C and K. The result includes defective inputs. A separate Lean proof
+    relates the instruction count to the manuscript's unit-cost count of
+    field operations and comparisons.
+  authors:
+    - Matthew J. Colbrook
+  responsible_maintainers:
+    - Matthew J. Colbrook
+  license: Apache-2.0
+classification:
+  arxiv: [math.NA, cs.CC]
+  msc2020: ['65F15', '68Q25', '03B35']
+sources:
+  - title: Deterministic regularisation of the nonsymmetric eigenproblem
+    authors: [Matthew J. Colbrook]
+    type: paper
+    relationship: formalizes
+    id: 'sha256:591be608a521ec969af6345ef884d2c21ad18bf9fc4413ec2a37ec88fc2d3b98'
+    note: >-
+      Theorem 1.1 in the author's manuscript. The identifier is the SHA-256
+      digest of the TeX source used for statement review. No public manuscript
+      identifier is recorded.
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: >-
+      The proof uses the mathlib contributors' results on matrices, polynomials,
+      norms and complex analysis. The dependency is pinned in lake-manifest.json.
+  - id: https://github.com/girving/ray/tree/75d38a904591d9ae222c5ee99952815ef07b60d9
+    relationship: builds-on
+    note: >-
+      The Koebe quarter theorem of Geoffrey Irving and the Ray contributors
+      supplies a complex-analytic estimate. The imported modules are
+      redistributed under Apache-2.0.
+  - id: https://github.com/thomasahle/matrix-multiplication/tree/d3fece88a24d632dc4dd5f1c53102e68cac4e381
+    relationship: builds-on
+    note: >-
+      The proof uses exact rational matrix multiplication rank bounds from the
+      development maintained by Thomas Dybdahl Ahle, drawing on the OpenAI
+      construction, selanavot's all-fields extension and harfe's fixed-point
+      formalisation. The included sources retain their Apache-2.0 and MIT
+      licences and carry local compatibility notices.
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex]
+      tool_setup: >-
+        AI agents translated the mathematical statement, constructed and revised
+        Lean proof terms, integrated the development and prepared the checks.
+        Lean 4.35.0 checks the proof terms, including exact numerical bounds
+        discharged by norm_num, ring, nlinarith, omega and decide.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex agents]
+  notes: >-
+    Separate AI reviews examined the statement against the manuscript, the
+    proof and its presentation. Some reviewers had contributed to imported
+    components. The project claims no independent human review of the
+    formalisation. See verification/README.md and verification/checks.json
+    for the checker commands and outcomes.
+fidelity:
+  scope: >-
+    The compared declaration is DeterministicSpectralRegularisation.theorem_1_1.
+    All seven output guarantees apply to the decoded memory of the same
+    halted execution. The eigenbasis condition number is the infimum over
+    all diagonalising eigenbases; the spectral gap is attained between two
+    distinct eigenvalues for the simple output spectrum.
+  divergences: >-
+    The machine charges each instruction, including memory and index work.
+    A separate proof bounds the manuscript's field operations and comparisons
+    by twice the instruction count using ordinary random-access memory, exact
+    scalar words and fixed rational literals. The implemented adaptive shift
+    routine has a proved cubic bound. The manuscript's sharper O(n² log n)
+    sorting bound for that individual routine is outside the formalisation.
+  limitations: >-
+    The scope is Theorem 1.1 in the unit-cost exact-arithmetic model. It excludes
+    bit complexity, floating-point stability, executable extraction and
+    independent verification of every intermediate claim in the manuscript.
+  permitted_axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+module
+
+import Solution
+import RootPaperIndexInstructionSemanticsWork
+
+-- Public theorem and the accounting results used to interpret its running time.
+#print axioms DeterministicSpectralRegularisation.theorem_1_1
+#print axioms NLAPaperOperationCount.natural_field_representation
+#print axioms NLAPaperOperationCount.scalar_allowance_le_two
+#print axioms NLAPaperOperationCount.semantic_count
+#print axioms NLAPaperOperationCount.no_zero_divisor
+#print axioms NLAPaperOperationCount.theorem_one_one_with_scalar_accounting
+#print axioms NLAPaperOperationCount.match_field_index_words
+#print axioms NLAPaperOperationCount.index_branch_matches_field
+#print axioms NLAPaperOperationCount.index_to_real_is_copy

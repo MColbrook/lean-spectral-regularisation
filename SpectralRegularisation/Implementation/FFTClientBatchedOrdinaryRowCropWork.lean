@@ -1,0 +1,78 @@
+module
+
+/- Attributed source port of BatchedOrdinaryRowCropWork; original pinned source SHA256 a0f7bc43b3c8b7db698ac913d45900cd3358b82868ac62136d947aa243ec5ef7. Retargets actual multiplication to the proved quotient-FFT backend, preserving the 67*k*P layout with fixed k>=32. Old proof bodies are reused with source attribution; this development file alone supplies no final uniform logarithmic Cauchy rate claim. -/
+public import SpectralRegularisation.Implementation.FFTClientBatchedCoreArbitraryCropWork
+public import SpectralRegularisation.Implementation.BalancedRecoveryStageSequenceWork
+public import SpectralRegularisation.Implementation.NaturalIndexCodeWork
+
+@[expose] public section
+
+/-! Ordinary-input physical row cropping, reusing the frozen window/crop
+proof with zero repeated credit. Runtime counts, stride and source offset
+are set by charged instructions; no extracted row table is supplied. -/
+noncomputable section
+namespace NLAFFTClientBatchedOrdinaryRowCrop
+open DeterministicSpectralRegularisation NLANaturalIndexCode NLABalancedRecoveryStageSequence
+open NLAFFTClientBatchedCoreArbitraryCrop NLABatchedPolynomialWindowData
+
+def assignments : List Assignment := [
+  .literal 28589 0,.add 28580 0 28589,.add 28581 1 28589,
+  .add 28582 2 28589,.add 28583 3 28589,
+  .literal 28588 2,.mul 28584 28583 28588,.add 15 15 28584,
+  .add 0 28580 28589,.add 1 28580 28589,.literal 2 1,
+  .add 3 28582 28589,.add 4 28582 28589,.literal 5 0,.literal 6 0,
+  .add 7 28581 28589,.literal 8 0,.mul 9 28580 28581,.literal 10 1,.literal 11 0]
+
+def rowCropProgram : Program:=sequenceProgram (program assignments) NLABatchedPolynomialWindowProgram.panelProgram
+
+theorem assignments_length : assignments.length=20 := by decide
+
+theorem inputs (rows count keep drop source output : ℕ) (s : MachineState)
+    (h0 : s.indices 0=rows) (h1 : s.indices 1=count) (h2 : s.indices 2=keep)
+    (h3 : s.indices 3=drop) (h15 : s.indices 15=source) (h16 : s.indices 16=output) :
+    Inputs (cropPanel rows count keep drop source output) (run assignments s) := by
+  constructor <;> simp [cropPanel,assignments,run,applyAssignment,destination,value,h0,h1,h2,h3,h15,h16,
+    Nat.mul_comm]
+
+theorem setup_high (s : MachineState) (i : ℕ) (hi : 28590 ≤ i) : (run assignments s).indices i=s.indices i := by
+  apply run_index_outside
+  intro a ha
+  have hd : ∀ a∈assignments,destination a<28590 := by simp [assignments,destination]
+  have h:=hd a ha
+  omega
+
+theorem rowCropProgram_correct (rows count keep drop source output : ℕ) (s : MachineState)
+    (hpc : s.pc=0) (h0 : s.indices 0=rows) (h1 : s.indices 1=count) (h2 : s.indices 2=keep)
+    (h3 : s.indices 3=drop) (h15 : s.indices 15=source) (h16 : s.indices 16=output)
+    (hCount : keep ≤ count) (hBefore : source+2*drop+2*(rows*count+keep) ≤ output) :
+    ∃ ticks t,execute rowCropProgram ticks s=some t ∧ Halted rowCropProgram t ∧
+      ticks ≤ rows*(20*keep+41)+63 ∧
+      t.indices 0=rows ∧ t.indices 2=keep ∧ t.indices 15=output ∧ t.indices 16=output+2*keep*rows ∧
+      (∀ row<rows,∀ k<keep,NLAPolynomialDegree.readComplex t.memory output (row*keep+k)=
+        NLAPolynomialDegree.readComplex s.memory source (row*count+(drop+k))) ∧
+      (∀ z,z<output ∨ output+2*keep*rows ≤ z → t.memory z=s.memory z) ∧
+      (∀ i,28590 ≤ i → t.indices i=s.indices i) ∧
+      (∀ i,32 ≤ i → t.registers i=s.registers i) := by
+  let a:=run assignments s
+  obtain ⟨ea,ha,_pa⟩:=program_correct assignments s hpc
+  have hi:=inputs rows count keep drop source output s h0 h1 h2 h3 h15 h16
+  have hi0 : Inputs (cropPanel rows count keep drop source output) {a with pc:=0}:=
+    ⟨hi.outRows,hi.sourceRows,hi.sourceCols,hi.sourceCount,hi.outCount,hi.rowStart,hi.colStart,
+      hi.rowStride,hi.colStride,hi.rowCap,hi.outCols,hi.shift,hi.source,hi.output⟩
+  obtain ⟨tt,b,eb,hb,ct,b15,b16,b0,b2,values,mb,ib,rb⟩:=
+    NLAFFTClientBatchedCoreArbitraryCrop.cropProgram_correct rows count keep drop source output {a with pc:=0}
+      rfl hi0 hCount hBefore
+  let t:=relocateState (program assignments).length b
+  have he:=execute_sequence (program assignments) NLABatchedPolynomialWindowProgram.panelProgram
+    s a b 20 tt (by simpa only [assignments_length] using ea) ha eb
+  have ht : Halted rowCropProgram t:=halted_sequence _ _ b hb
+  refine ⟨20+1+tt,t,he,ht,by omega,b0,b2,b15,b16,?_,?_,?_,?_⟩
+  · simpa only [t,relocateState,a,run_memory] using values
+  · intro z hz
+    exact (mb z hz).trans (congrFun (run_memory assignments s) z)
+  · intro i hi
+    exact (ib i (by omega)).trans (setup_high s i hi)
+  · intro i hi
+    exact (rb i hi).trans (congrFun (run_reals assignments s) i)
+
+end NLAFFTClientBatchedOrdinaryRowCrop

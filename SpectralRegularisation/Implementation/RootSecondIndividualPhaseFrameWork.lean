@@ -1,0 +1,84 @@
+module
+
+public import SpectralRegularisation.Implementation.RootSecondIndividualExecutedPhaseWork
+public import SpectralRegularisation.Implementation.RootRepeatedDirectionTrialInputsWork
+public import SpectralRegularisation.Implementation.RootSelectedPencilLayoutWork
+public import SpectralRegularisation.Implementation.RootWeightedPhaseUpdateWork
+
+@[expose] public section
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 650000
+set_option maxRecDepth 3500
+namespace NLARootIndividualReference
+open Matrix DeterministicSpectralRegularisation NLAExternalUniformMatrixBackend
+  NLARootLocalStagePotential NLARootGeneralGenerator NLARootRecurrentSelector
+  NLARootReferenceContinuation NLABalancedRecoveryStageSequence NLARootRecurrentPencil NLARootRecurrentPhase
+open scoped Matrix.Norms.L2Operator BigOperators
+
+attribute [local irreducible] repeatedPencil repeatedPenalty NLARootFirstIndividualPhase.program
+  NLARootFirstIndividualPhase.size NLARootFirstIndividualPhase.returned NLARootFirstIndividualPencil.program
+
+theorem repeated_phase_frame {q R : ℕ} (sch : NLAFixedRankMatrix.Scheme q R) (be : UniformBackend)
+    {p : Parameters} {A : CMatrix p.n} {dir b ready f : MachineState} {z : ℂ} {u v : ℕ}
+    (h : SelectedAgain p A dir z b ready f)
+    (level : dir.indices 91010=p.L) (radius : dir.registers 106180=p.radius) (delta : dir.registers 90000=p.delta)
+    (eb : execute (NLARootSelectorParameters.guarded (installedProgram sch be)) u {dir with pc:=0}=some b)
+    (hb : Halted (NLARootSelectorParameters.guarded (installedProgram sch be)) b)
+    (ef : execute (reselectProgram sch be) (u+1+v) {dir with pc:=0}=some f)
+    (hf : Halted (reselectProgram sch be) f) :
+    ∃ (d j t w k Ab Ad : ℕ) (g pen last : MachineState) (y : ℂ),
+      let duration:=5+1+(u+1+v+1+d)+1+4+1+j+1+t
+      let F:=NLARootRecurrentPenalty.adjusted p.n g
+      let B:=physicalB p.n b
+      let E:=physicalE p.n b
+      execute (repeatedPencil sch be) duration {dir with pc:=0}=some pen ∧
+      execute (repeatedPhase sch be) (duration+1+w) {dir with pc:=0}=some last ∧ Halted (repeatedPhase sch be) last ∧
+      NLAIndividualAllocatedDirections.Result (NLARootRecurrentDirection.input f) g k ∧
+      (∀ i : Fin ((NLARootRecurrentDirection.input f).indices 0),NLAIndividualAllocatedDirectionsExecution.inputWeights
+        (NLARootRecurrentDirection.input f) i=(NLAIndividualReferenceSelector.weight ready i.val:ℝ)) ∧
+      UpdateFrame p.n g last ∧
+      (⟨last.registers 127040,last.registers 127041⟩:ℂ)=(p.radius:ℂ)*y ∧
+      PhaseChoice p ⟨B,E⟩ F F Ab (coefficient p E F) y ∧
+      d≤5+20000*(p.n+1)^2 ∧ j≤4+80*(p.n+1)^2 ∧ t≤NLARootFirstIndividualPencil.clock p.n ∧
+      (w:ℝ)≤NLARootFirstIndividualPhase.clock be p.n Ab Ad := by
+  obtain ⟨d,j,t,k,g,a,raw,pen,ea,ep,hp,er,hr,link,res,weights,mem,ix,rad,cd,cj,ct,val,words,polys⟩:=
+    repeated_pencil sch be h level radius delta eb hb ef hf
+  have frame:=(reselect_final sch be h eb hb ef hf).1
+  let B:=physicalB p.n b
+  let E:=physicalE p.n b
+  let F:=NLARootRecurrentPenalty.adjusted p.n g
+  let Q:=B.charpoly-(B+F).charpoly
+  have cm : pen.memory=raw.memory:=by rw [link];rfl
+  have ci : pen.indices=raw.indices:=by rw [link];rfl
+  have ce : NLAExponentialWeightCoefficientProgram.coefficientInput pen=NLAExponentialWeightCoefficientProgram.coefficientInput raw:=by rw [link];rfl
+  have init : WeightedInputs p.n B.charpoly Q p.radius (coefficient p E F) raw:=by
+    apply weighted_inputs h frame res mem (fun i hi=>ix i (by
+      simp only [needed,List.mem_cons,List.not_mem_nil,or_false] at hi
+      rcases hi with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide)) rad er hr F
+    · exact ce.symm.trans val
+    · intro i hi
+      have uv:=words i hi
+      rw [cm,ci] at uv
+      exact ⟨uv.1,uv.2.2⟩
+  have pub : WeightedInputs p.n B.charpoly Q p.radius (coefficient p E F) pen:=by
+    rw [link];exact {init with}
+  obtain ⟨w,s,ar,Ab,Ad,id,last,y,ew,hw,cw,o⟩:=weighted_execution be p.order pub
+  have chosen:=phase_choice p B E F F Q o pub.coefficient_close polys
+  rw [val] at chosen
+  have arr:=NLARootRecurrentDirection.trial_inputs h frame res
+  have src:UpdateFrame p.n g a:=by
+    apply update_frame_penalty arr.1 mem
+    intro i hi ne
+    apply ix; simp only [NLARootRecurrentPenalty.pencilPort,NLARootRecurrentPenalty.livePort,List.mem_cons,List.not_mem_nil,or_false] at hi ⊢
+    omega
+  have ports (i : ℕ) (hi : needed i) : a.indices i=g.indices i:=by
+    apply ix; simp only [needed,List.mem_cons,List.not_mem_nil,or_false] at hi
+    rcases hi with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+  have pf:=selected_pencil_layout h frame res mem ports er hr
+  have inter:UpdateFrame p.n a pen:=by rw [link];exact {update_frame_pencil pf with}
+  have combined:=update_frame_trans (update_frame_trans src inter) (update_frame_weighted pub.dimension o)
+  exact ⟨d,j,t,w,k,Ab,Ad,g,pen,_,y,ep,execute_sequence _ _ _ _ _ _ _ ep hp ew,halted_sequence _ _ _ hw,
+    res,weights,{combined with},weighted_returned_scalar o,chosen,cd,cj,ct,cw⟩
+end NLARootIndividualReference
+end

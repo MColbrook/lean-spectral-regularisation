@@ -1,0 +1,296 @@
+{
+  "theorem": "DeterministicSpectralRegularisation.theorem_1_1",
+  "verified": true,
+  "command_paths": "Commands use portable binary and file names in place of machine-specific absolute paths. The stock comparator and independent kernels used isolated working directories and read-only input files.",
+  "source_tree": {
+    "lean_files": 8040,
+    "sha256": "4e52cab41a83b5b4f28e7138255b94e853e6c0cb78e157a0fb59f8ae52f886be",
+    "algorithm": "Sort repository-relative POSIX .lean paths lexicographically. For each file append its lowercase SHA-256, two ASCII spaces, its path and an LF. Hash the resulting UTF-8 bytes with SHA-256.",
+    "entrypoints": {
+      "Challenge.lean": "cdf66b3a97f7b099628dc55a0cfe52b2a1c3a0267ce2df861d9f87a9d323351f",
+      "Solution.lean": "f0a5f064704f0c5460fd97a828082d6404b467be75fb72275c4010ea1fdd309f",
+      "verification/Axioms.lean": "38581ad040948b41474e88510bd0f23cb6d01ef9e017a101feccadb98a752652",
+      "RootTheoremOneOnePaperOperationCostWork.lean": "7e876d2fbeddca0b449c28dd29d9a7d1e62343b9c1f8c65ef65819d85d0305a8",
+      "RootPaperIndexInstructionSemanticsWork.lean": "63c041c3e1dcd34116f09026794458ec1c8b31a4e69f77d1991298d35005aa20"
+    }
+  },
+  "toolchain": {
+    "lean": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lake": "5.0.0-src+eb6cafb",
+    "manifest_sha256": "50e7354e1b7f6e2c3b8e9d4578e038f9cd02ad0035c0f3d20caae28256e21a25",
+    "lakefile_sha256": "2e0ac34f95ea5133e58789225db8c26d63eacb7c9fbec1332a1d63fe37651779",
+    "dependencies": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+      "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    },
+    "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanexport_binary_sha256": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+    "external_kernel_release": {
+      "tag": "v4.37.0-rc2",
+      "commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "applies_to": [
+        "con-ron",
+        "con-leche"
+      ]
+    }
+  },
+  "source_replay": {
+    "method": "Each edited internal module was elaborated with pinned, previously checked imports or newly recompiled prerequisites. A fresh aggregate view used all those objects together, with cached artifacts for byte-identical sources. The public modules and both accounting modules were then recompiled in the aggregate Lake environment.",
+    "entire_dependency_graph_rebuilt_from_scratch": false,
+    "modules": {
+      "byte_identical_source_cached_module": 7711,
+      "fresh_topological_module": 2,
+      "fresh_independent_module": 322
+    },
+    "recompiled_internal_bindings_sha256": "396a0a28eb2bfdd454b9a1856932067a30bbd6c94f7d76369196f0913a6297f9",
+    "commands": {
+      "lake_build_Challenge": {
+        "command": "lake --no-cache build Challenge",
+        "exit_code": 0,
+        "seconds": 17.69956094864756,
+        "stdout": [
+          "⚠ [2511/2512] Built Challenge (6.8s)",
+          "warning: Challenge.lean:148:8: declaration uses `sorry`",
+          "Build completed successfully (2512 jobs)."
+        ],
+        "stdout_sha256": "5b1a0a798ba35fd9a57850a1fb8561940af995eeecd7e31a14e541321df98304"
+      },
+      "compile_Challenge": {
+        "command": "lake --no-cache env lean -j2 -R . -o \"$OBJECT_VIEW/Challenge.olean\" Challenge.lean",
+        "exit_code": 0,
+        "seconds": 16.896,
+        "stdout_sha256": "77dd93685397481274d220a92c544567bf35b8ee5b233760a8616b63af23925d",
+        "stdout": [
+          "Challenge.lean:148:8: warning: declaration uses `sorry`"
+        ]
+      },
+      "compile_Solution": {
+        "command": "lake --no-cache env lean -j2 -R . -o \"$OBJECT_VIEW/Solution.olean\" Solution.lean",
+        "exit_code": 0,
+        "seconds": 17.404,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": []
+      },
+      "compile_RootTheoremOneOnePaperOperationCostWork": {
+        "command": "lake --no-cache env lean -j2 -R . -o \"$OBJECT_VIEW/RootTheoremOneOnePaperOperationCostWork.olean\" RootTheoremOneOnePaperOperationCostWork.lean",
+        "exit_code": 0,
+        "seconds": 19.393,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": []
+      },
+      "compile_RootPaperIndexInstructionSemanticsWork": {
+        "command": "lake --no-cache env lean -j2 -R . -o \"$OBJECT_VIEW/RootPaperIndexInstructionSemanticsWork.olean\" RootPaperIndexInstructionSemanticsWork.lean",
+        "exit_code": 0,
+        "seconds": 20.512,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": []
+      },
+      "axioms": {
+        "command": "lake --no-cache env lean verification/Axioms.lean",
+        "stdout": [
+          "'DeterministicSpectralRegularisation.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'NLAPaperOperationCount.natural_field_representation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'NLAPaperOperationCount.scalar_allowance_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'NLAPaperOperationCount.semantic_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'NLAPaperOperationCount.no_zero_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'NLAPaperOperationCount.theorem_one_one_with_scalar_accounting' depends on axioms: [propext,",
+          " Classical.choice,",
+          " Quot.sound]",
+          "'NLAPaperOperationCount.match_field_index_words' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'NLAPaperOperationCount.index_branch_matches_field' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'NLAPaperOperationCount.index_to_real_is_copy' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "exit_code": 0,
+        "seconds": 15.271,
+        "stdout_sha256": "e86a6ed219fb09193e11813ab32ab6e83668052e014e44d8d00c42ca208038bd"
+      },
+      "kernel_RootTheoremOneOnePaperOperationCostWork": {
+        "command": "leanchecker -v RootTheoremOneOnePaperOperationCostWork",
+        "stdout": [
+          "replaying RootTheoremOneOnePaperOperationCostWork"
+        ],
+        "exit_code": 0,
+        "seconds": 36.969,
+        "stdout_sha256": "a2d43b5d5b8ccda847ede010e0dcbbec4772689a147635192b1e5f527af6d8e5"
+      },
+      "kernel_RootPaperIndexInstructionSemanticsWork": {
+        "command": "leanchecker -v RootPaperIndexInstructionSemanticsWork",
+        "stdout": [
+          "replaying RootPaperIndexInstructionSemanticsWork"
+        ],
+        "exit_code": 0,
+        "seconds": 38.165,
+        "stdout_sha256": "b5d1556738af73e56296aafd2cc7738117489bfe5fa219072f13374690c54088"
+      },
+      "module_headers": {
+        "command": "lake --no-cache query <registered modules, each as +MODULE:header>",
+        "targets": 8039,
+        "exit_code": 0,
+        "seconds": 6.446015601046383,
+        "stdout_sha256": "ab080dc89568fd030e7b7837c406b8551dae6d750f2565d8e06f63c3d3022cbe"
+      }
+    }
+  },
+  "target_exports": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "release_comparator_config_sha256": "8dbda093ceaa2ec1aefade8335e8494c416d86029fe0c88c401ddc6f41c8c41a",
+    "protected_comparator_config": {
+      "challenge_module": "PalomarCanonicalb6df6cbc520af8e80eca2dc0.Challenge",
+      "solution_module": "Solution",
+      "theorem_names": [
+        "DeterministicSpectralRegularisation.theorem_1_1"
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "external_kernels": {}
+    },
+    "protected_comparator_config_sha256": "62018da85d35ac2d5bde654acd6046add43b0b87d162ebd8854ef771255f9799",
+    "stock_export_targets": [
+      "Quot",
+      "Quot.mk",
+      "Quot.lift",
+      "Quot.ind",
+      "DeterministicSpectralRegularisation.theorem_1_1",
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Nat.add",
+      "Nat.sub",
+      "Nat.mul",
+      "Nat.pow",
+      "Nat.gcd",
+      "Nat.div",
+      "Nat.mod",
+      "Nat.beq",
+      "Nat.ble",
+      "Nat.land",
+      "Nat.lor",
+      "Nat.xor",
+      "Nat.shiftLeft",
+      "Nat.shiftRight",
+      "String.ofList",
+      "Char.ofNat",
+      "List",
+      "eagerReduce",
+      "Nat",
+      "String",
+      "String.mk",
+      "Char",
+      "optParam",
+      "autoParam",
+      "semiOutParam",
+      "outParam"
+    ],
+    "challenge": {
+      "source_sha256": "cdf66b3a97f7b099628dc55a0cfe52b2a1c3a0267ce2df861d9f87a9d323351f",
+      "command": "leanexport PalomarCanonicalb6df6cbc520af8e80eca2dc0.Challenge -- <stock_export_targets>",
+      "exit_code": 0,
+      "bytes": 155388383,
+      "sha256": "b45e4a18295ce2a1d6fe5f5c43dc535a6ddbd935b15afed2ff263ae46ed1abdf",
+      "cmp_exit_code": 0
+    },
+    "solution": {
+      "command": "leanexport Solution -- <stock_export_targets>",
+      "exit_code": 0,
+      "bytes": 3239708868,
+      "sha256": "f6f1e538891688a41dd0004182331ecf764077405409749ea11c972247048c18",
+      "cmp_exit_code": 0
+    },
+    "evidence": "Full cmp --silent comparisons bind both newly generated release exports to the inputs accepted by the following kernels. The protected configuration names an independently compiled Challenge. The stock comparator and supplemental kernels were executed separately on those same bytes.",
+    "verdicts": [
+      {
+        "checker": "stock-comparator",
+        "status": "accepted",
+        "command": "lake comparator --config protected-comparator.json --challenge-from-export Challenge.ndjson --solution-from-export Solution.ndjson",
+        "exit_code": 0,
+        "verdict_output": [
+          "Running Lean default kernel on solution",
+          "Lean default kernel accepts the solution",
+          "Your solution is okay!"
+        ],
+        "stdout_sha256": "2c8a1285153d2ac838ff12abeacdc41d7b18f822402289094c4e69a428118001",
+        "seconds": 12597.431,
+        "binary_sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+      },
+      {
+        "checker": "con-ron",
+        "status": "accepted",
+        "command": "con-ron --jobs=24 --verified Solution.ndjson",
+        "exit_code": 0,
+        "verdict_output": [
+          "con-ron: accepted 161173 declarations (--verified)"
+        ],
+        "stdout_sha256": "e8e1d4aa8a2d89cd5d40d1b532ed7fbf5a5bef1ef16cd7c30c39213a2b7aed14",
+        "seconds": 440.907,
+        "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de"
+      },
+      {
+        "checker": "nanoda",
+        "status": "accepted",
+        "command": "nanoda_bin nanoda.json",
+        "exit_code": 0,
+        "verdict_output": [],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 738.481,
+        "binary_sha256": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+      },
+      {
+        "checker": "con-leche",
+        "status": "accepted",
+        "command": "con-leche --jobs=8 --verified Solution.ndjson",
+        "exit_code": 0,
+        "verdict_output": [
+          "con-leche: accepted 161173 declarations (--verified)"
+        ],
+        "stdout_sha256": "52c7d98cb81690ec96e9cdef66221263b2de15fa6acdfd69ef5203467dc528ce",
+        "seconds": 1312.724,
+        "binary_sha256": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06"
+      }
+    ],
+    "nanoda_configuration": {
+      "use_stdin": false,
+      "export_file_path": "/input.export",
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unpermitted_axiom_hard_error": false,
+      "num_threads": 24,
+      "nat_extension": true,
+      "string_extension": true
+    }
+  },
+  "palomar_preflight": {
+    "commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "metadata_sha256": "d227ad0d00d4fd7d3f519045b68078f5e31eb960fa8eb4e808d4906fe9890076",
+    "parser": "scripts.submission_contract.load_formalization_metadata",
+    "parser_result": "returned the parsed metadata without validation errors",
+    "source_checker": "scripts.source_requirements.inspect_lean_sources",
+    "source_result": {
+      "report": {
+        "schema_version": 1,
+        "module_required": true,
+        "maximum_lines": 10000,
+        "files_checked": 8040
+      },
+      "issues": []
+    }
+  }
+}
