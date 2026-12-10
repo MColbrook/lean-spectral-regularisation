@@ -15,7 +15,9 @@ lake comparator --config comparator.json
 
 The default build includes the two modules for scalar accounting. For the registry comparison, the pinned Palomar runner invokes `lake build Solution` and compiles the Challenge separately against its trusted dependencies.
 
-The local release check reused previously verified objects for byte-identical sources and re-elaborated the edited files. A clean build on Palomar's hosted runner has yet to be timed.
+Palomar's [run on `21dc1b3`](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48513857270) exhausted the 32 GiB runner's memory while building `Solution`. The [Lake configuration](../lakefile.lean) now builds the project modules imported by the theorem and scalar-accounting roots in dependency order, in batches of at most four, with one Lean worker thread per compiler process. Both `lake build Solution` and the default build use this schedule. External packages retain their own build settings.
+
+The local release check recorded below reused previously verified objects for byte-identical sources and re-elaborated the edited files. The source and Lakefile hashes in [checks.json](checks.json) describe that release, before the build schedule changed.
 
 The combined query prints the axioms of the public theorem and eight scalar-accounting results. For the main theorem the output is
 
