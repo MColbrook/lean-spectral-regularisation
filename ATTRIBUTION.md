@@ -1,6 +1,6 @@
 # Sources and reused proofs
 
-Matthew J. Colbrook is the author of the manuscript and of this submission. The mathematical source is his *Deterministic regularisation of the nonsymmetric eigenproblem*, Theorem 1.1. The source entry in the metadata identifies the reviewed manuscript by its SHA-256 digest. The same file describes the role of AI agents in developing and reviewing the formalisation. [Submission metadata](formalization.yaml)
+Matthew J. Colbrook is the author of the manuscript and of this submission. He checked the Lean statement in [Challenge.lean](Challenge.lean) against Theorem 1.1 of his manuscript, *Deterministic regularisation of the nonsymmetric eigenproblem*. The [submission metadata](formalization.yaml) identifies the reviewed manuscript by its SHA-256 digest and describes the AI agents’ work on the translation, proofs and checks.
 
 ## Mathlib
 

@@ -61,12 +61,14 @@ automation:
         discharged by norm_num, ring, nlinarith, omega and decide.
 review:
   status: agent-reviewed
-  reviewers: [OpenAI Codex agents]
+  reviewers: [Matthew J. Colbrook, OpenAI Codex agents]
   notes: >-
+    Matthew J. Colbrook checked that the Lean statement in Challenge.lean
+    accurately translates Theorem 1.1 of his manuscript.
     Separate AI reviews examined the statement against the manuscript, the
     proof and its presentation. Some reviewers had contributed to imported
     components. The project claims no independent human review of the
-    formalisation. See verification/README.md and verification/checks.json
+    Lean proof. See verification/README.md and verification/checks.json
     for the checker commands and outcomes.
 fidelity:
   scope: >-

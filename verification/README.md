@@ -53,10 +53,12 @@ Both processes exited with status 0. The Solution export was 3,239,708,868 bytes
 
 ## Statement fidelity and review
 
+Matthew J. Colbrook checked the translation of Theorem 1.1 by comparing the [Lean statement](../Challenge.lean) with the mathematical statement in his manuscript.
+
 An AI reviewer compared the Challenge against Matthew J. Colbrook's manuscript. It checked the order of quantifiers, the complex domain and operator norm, both strict input bounds on $\delta$, all decoded outputs, and the spectral and running-time exponents. The public theorem quantifies over $d$ and the construction chooses $12$. The formal gap is an infimum over distinct characteristic roots. A separate lemma proves that a pair of eigenvalues attains it for the output spectrum.
 
 Separate AI reviews examined the assembly of the full theorem and the presentation of the result. Some reviewers had contributed to imported proof components. The project claims no independent human review of the Lean proof. The checks cover Theorem 1.1 in the exact-arithmetic model, together with the separate bound of two scalar operations or comparisons per executed instruction. They do not establish bit complexity, floating-point stability, the manuscript's sharper local bound for adaptive shift selection, or the correctness of every intermediate argument as written. [Scope and automation disclosures](../formalization.yaml)
 
 For this release, a further AI reviewer compared the Challenge against the fingerprinted manuscript and the independently reviewed statement. Its definitions and target agree with the reviewed version, and the selected Solution declaration retains the proof of that target. The reviewer also checked the README's account of the exponent, scalar accounting and scope. This reviewer wrote the release metadata and reviewed the Lean source and README written by others.
 
-The offline PalomarSubmission checks used revision `e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. Its metadata loader accepted the submission YAML, and its source scanner reported zero issues across 8,040 Lean files. The longest source is 8,840 lines. The check covered the repository licence, Comparator configuration and exclusion of compiled artefacts.
+The offline PalomarSubmission checks used revision `e54accd4d2753bddebc7a485cad6f6ca73ec6df5`. Its metadata loader accepted the YAML at submission commit `d2d62e0`, and its source scanner reported zero issues across 8,040 Lean files. The longest source is 8,840 lines. The check covered the repository licence, Comparator configuration and exclusion of compiled artefacts.
