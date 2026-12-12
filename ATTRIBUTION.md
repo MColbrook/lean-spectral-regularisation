@@ -1,6 +1,6 @@
 # Sources and reused proofs
 
-Matthew J. Colbrook is the author of the manuscript and of this submission. He checked the Lean statement in [Challenge.lean](Challenge.lean) against Theorem 1.1 of his manuscript, *Deterministic regularisation of the nonsymmetric eigenproblem*. The [submission metadata](formalization.yaml) identifies the reviewed manuscript by its SHA-256 digest and describes the AI agents’ work on the translation, proofs and checks.
+Matthew J. Colbrook is the author of this submission and of *Deterministic regularisation of the nonsymmetric eigenproblem* ([arXiv:2611.28614v2](https://arxiv.org/abs/2611.28614v2)). He checked the Lean statement in [Challenge.lean](Challenge.lean) against Theorem 1.1 of the paper. The [submission metadata](formalization.yaml) describes the AI agents’ work on the translation, proofs and checks.
 
 ## Mathlib
 

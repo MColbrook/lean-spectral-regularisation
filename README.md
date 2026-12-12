@@ -2,7 +2,7 @@
 
 **Matthew J. Colbrook**
 
-This Lean 4 project formalises Theorem 1.1 of *Deterministic regularisation of the nonsymmetric eigenproblem*. One deterministic exact-arithmetic program perturbs a complex matrix by a prescribed amount and returns an exact eigensystem of the perturbed matrix. It controls both the separation of the eigenvalues and the conditioning of an eigenbasis. The input may be defective.
+This Lean 4 project formalises Theorem 1.1 of *Deterministic regularisation of the nonsymmetric eigenproblem* ([arXiv:2611.28614v2](https://arxiv.org/abs/2611.28614v2)). One deterministic exact-arithmetic program perturbs a complex matrix by a prescribed amount and returns an exact eigensystem of the perturbed matrix. It controls both the separation of the eigenvalues and the conditioning of an eigenbasis. The input may be defective.
 
 ## The theorem
 

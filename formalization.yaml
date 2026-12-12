@@ -25,11 +25,8 @@ sources:
     authors: [Matthew J. Colbrook]
     type: paper
     relationship: formalizes
-    id: 'sha256:591be608a521ec969af6345ef884d2c21ad18bf9fc4413ec2a37ec88fc2d3b98'
-    note: >-
-      Theorem 1.1 in the author's manuscript. The identifier is the SHA-256
-      digest of the TeX source used for statement review. No public manuscript
-      identifier is recorded.
+    id: 'arXiv:2611.28614v2'
+    note: 'Theorem 1.1 (Deterministic spectral regularisation), https://arxiv.org/abs/2611.28614v2'
 related_formalizations:
   - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
     relationship: builds-on
